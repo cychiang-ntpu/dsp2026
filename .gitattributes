@@ -10,3 +10,4 @@ Makefile text eol=lf
 *.wav    binary
 *.pdf    binary
 *.bin    binary
+*.pptx   binary
