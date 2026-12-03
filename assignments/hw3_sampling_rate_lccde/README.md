@@ -1,6 +1,6 @@
 # DSP Assignment-3: Changing the Sampling Rate with a Low-Pass Filter Implemented by LCCDE
 
-參考：2023 版投影片 DSP-Assignment-4(20231224).pdf（當年編為 HW4，去年改編為 HW3 preview version）
+題目投影片：[DSP-Assignment-3(20261210).pptx](<DSP-Assignment-3(20261210).pptx>)（沿用 2023 年版，當年編為 HW4）
 （今年公布第 11 週 11/19，截止 12/10 18:00）
 
 ## 學習目標
