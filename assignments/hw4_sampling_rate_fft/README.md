@@ -1,6 +1,6 @@
 # DSP Assignment-4: Changing Sampling Rate with FFT Filters
 
-**本學期公布第 12 週 11/26，截止 12/17 18:00。**
+**本學期公布第 13 週 12/3，截止 12/17 18:00。**
 
 題目投影片：[DSP-Assignment-4 (20261217).pptx](<DSP-Assignment-4 (20261217).pptx>)
 
