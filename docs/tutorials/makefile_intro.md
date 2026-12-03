@@ -13,8 +13,8 @@ gcc -Wall -Wextra -std=gnu99 Linear_Phase_Filter.c wav.c -o Linear_Phase_Filter.
 mingw32-make
 ```
 
-Team Project 也要求「clone 指定 SHA 後 `make` 即可建置、`make test` 全過」，
-所以這份文件是必修。
+課堂示範的[音樂音響效果器](../lectures/demos/audio_effects/)也是用 `make` 建置、用 `make test` 跑自動測試，
+可以當成多檔案專案的 Makefile 範例。
 
 > **Windows 同學注意**：照 [vscode_c_starter.md](vscode_c_starter.md) 安裝 MSYS2 UCRT64 工具鏈後，
 > 你已經有 `C:\msys64\ucrt64\bin\mingw32-make.exe`，在 PowerShell 裡打 `mingw32-make` 就能用。

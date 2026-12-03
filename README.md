@@ -9,10 +9,10 @@
 | 教室 | 電 2F07 |
 | 課程流水碼 | U4064（大學部：通訊 4、資工 4、電機 4、嵌入式系統／數位多媒體學程） |
 | | M5631（研究所：通訊碩、資工碩、電資博、智慧製造與系統應用專班、電機與資通訊專班） |
-| 評量 | HW1–HW4 40%（各 10%）、紙筆期中考 20%（10/29）、期末上機考 20%（12/24，考所有作業與 Team Project）、Team Project 音樂音響效果器 20%（2–3 人一組，12/17 評測） |
+| 評量 | HW1–HW4 60%（各 15%）、紙筆期中考 20%（10/29，[考卷與解答](docs/exams/)）、期末上機考 20%（12/24，範圍為 HW1–HW4） |
 | 行事曆 | 見 [docs/course_plan.md](docs/course_plan.md#本課程行事曆依-115-1-校曆) |
 
-本 repo 提供作業規格、去年作業樣本、課程時程與新手教學，供修課同學 clone／fork 使用。
+本 repo 提供作業規格、去年作業樣本、課程時程、講義、期中考卷與解答、新手教學，供修課同學 clone／fork 使用。
 
 ## 教學目標
 
@@ -32,18 +32,18 @@
 
 ```
 dsp2026/
-├── assignments/            四份個人作業與 Team Project 規格（README.md 為總表）
+├── assignments/            四份個人作業規格（README.md 為總表）
 │   ├── hw1_rc_lowpass/             RC 低通濾波器數位模擬（C + Python）
 │   ├── hw2_transform_analysis/     轉換分析 + 暫態/穩態濾波（C + Jupyter）
 │   ├── hw3_sampling_rate_lccde/    取樣率轉換：FIR 低通 + LCCDE（C）
 │   ├── hw4_sampling_rate_fft/      取樣率轉換：FFT 濾波器 overlap-add（C）
-│   ├── team_project_audio_effects/ Team Project：音樂音響效果器（C，2–3 人一組；starter/ 為程式殼）
 │   └── archive/                    歷年題目原文（2024 Filtering: Steady and Transient States，已併入 HW2）
 ├── samples_2025/           去年（1141）作業樣本（hw1–hw4 各 HIGH / MEDIUM / LOW，陸續補上）
 ├── docs/
 │   ├── course_plan.md      課程時程、行事曆與評分方式
+│   ├── exams/              紙筆期中考：題型範例、正式考卷與參考解答
 │   ├── lectures/           課堂講義（day01–day05；Day-2 分為 day02_1…4 與 day02_supp）
-│   │   ├── demos/          課堂示範程式（Python）
+│   │   ├── demos/          課堂示範程式（Python；audio_effects/ 為 C 寫的音樂音響效果器）
 │   │   └── figures/        示範程式產生的講義圖
 │   └── tutorials/          新手教學（VSCode、終端機、Git、除錯、Makefile…）
 └── tools/                  課程工具（wav_info.c；input.wav 測試音檔於 HW3 公布時發布）
@@ -77,11 +77,19 @@ Oppenheim, A. V., & Schafer, R. W. (2009). *Discrete-Time Signal Processing* (3r
 
 繳交方式：push 到個人私人 GitHub repo 的 hw1/…hw4/ 資料夾，於 LMS 登錄 repo URL＋完整 commit SHA。詳見 [assignments/README.md](assignments/README.md)。
 
-## Team Project：音樂音響效果器（20%）
+## 紙筆期中考（10/29）考卷與解答
 
-2–3 人一組，以 C 實作可串接的命令列效果器（EQ、echo、reverb、flanger、distortion、pitch-shift…），
-把 LCCDE、FIR/IIR、取樣率轉換與 FFT 用在真正的音樂上。10/15 分組、11/12 開題、12/3 進度檢查、12/15 18:00 繳交、12/17 評測。
-規格見 [assignments/team_project_audio_effects/](assignments/team_project_audio_effects/)。
+| | 題目 | 參考解答 |
+|---|---|---|
+| 正式考卷 | [midterm_final.md](docs/exams/midterm_final.md)（[PDF](docs/exams/midterm_final.pdf)） | [midterm_final_solution.md](docs/exams/midterm_final_solution.md)（[PDF](docs/exams/midterm_final_solution.pdf)） |
+| 題型範例 | [midterm_sample.md](docs/exams/midterm_sample.md) | [midterm_sample_solution.md](docs/exams/midterm_sample_solution.md) |
+
+## 課堂示範：音樂音響效果器（不計分）
+
+原訂的 Team Project（音樂音響效果器，20%）已取消，改為教師的課堂示範，該 20% 併入 HW1–HW4（每份由 10% 調為 15%）。
+示範程式以 C 實作可串接的命令列效果器（EQ、echo、reverb、flanger、chorus、distortion、變速、變調、頻譜圖），
+把 LCCDE、FIR/IIR、取樣率轉換與 FFT 用在真正的音樂上；程式與說明見
+[docs/lectures/demos/audio_effects/](docs/lectures/demos/audio_effects/)，可以自己編譯來玩，不列入作業與期末上機考。
 
 ## 開發環境還沒設定好？
 

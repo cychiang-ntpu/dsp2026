@@ -1,4 +1,4 @@
-# Team Project：音樂音響效果器
+# 課堂示範：音樂音響效果器
 #   make          編譯 fx
 #   make test     編譯並執行自動測試
 #   make clean    刪除編譯產物

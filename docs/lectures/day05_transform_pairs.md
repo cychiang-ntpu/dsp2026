@@ -93,7 +93,7 @@ x[n]=\frac{1}{N}\sum_{k=0}^{N-1}X[k]\,e^{+j\frac{2\pi}{N}kn},\qquad 0\le n,k\le 
 | 共軛對稱（實數 $`x`$） | $`x[n]\in\mathbb{R}`$ | $`X[((-k))_N]=X^*[k]`$ → 只需存 $`k=0..N/2`$（`rfft`） |
 | Parseval | $`\sum_{n=0}^{N-1}\vert x[n]\vert^2`$ | $`=\dfrac{1}{N}\sum_{k=0}^{N-1}\vert X[k]\vert^2`$ |
 
-**圓周卷積 vs. 線性卷積**：長 $`L`$ 與長 $`P`$ 的序列做線性卷積長 $`L+P-1`$；要用 DFT 算線性卷積，必須先補零到 $`N\ge L+P-1`$，否則尾巴會「繞回來」疊到前面（time aliasing）。這是 Team Project 用 FFT 做快速卷積（overlap-add）的核心規則。
+**圓周卷積 vs. 線性卷積**：長 $`L`$ 與長 $`P`$ 的序列做線性卷積長 $`L+P-1`$；要用 DFT 算線性卷積，必須先補零到 $`N\ge L+P-1`$，否則尾巴會「繞回來」疊到前面（time aliasing）。這是 HW4 用 FFT 做快速卷積（overlap-add）的核心規則。
 
 ## 2.5 ★ 卷積定理：時域卷積 ↔ 頻域相乘（證明：附錄第 2.9 節；對偶「時域相乘 ↔ 頻域卷積」見附錄第 2.10 節）
 
@@ -111,7 +111,7 @@ x[n]=\frac{1}{N}\sum_{k=0}^{N-1}X[k]\,e^{+j\frac{2\pi}{N}kn},\qquad 0\le n,k\le 
 
 1. **串接系統**：$`h_1*h_2\leftrightarrow H_1H_2`$，LTI 串接順序可以交換，總頻率響應是相乘、相位是相加。
 2. **系統函數**：$`H(z)=Y(z)/X(z)`$ 才有意義；LCCDE 兩邊 z 轉換後能「除過去」就是因為卷積變成了相乘。
-3. **快速卷積**：長 $`L`$ 的 $`x`$ 與長 $`P`$ 的 $`h`$，補零到 $`N\ge L+P-1`$，`ifft(fft(x,N)*fft(h,N))` 的前 $`L+P-1`$ 點就是 `np.convolve(x,h)`，運算量 $`O(N\log N)`$ 而非 $`O(LP)`$（Team Project 的 overlap-add）。
+3. **快速卷積**：長 $`L`$ 的 $`x`$ 與長 $`P`$ 的 $`h`$，補零到 $`N\ge L+P-1`$，`ifft(fft(x,N)*fft(h,N))` 的前 $`L+P-1`$ 點就是 `np.convolve(x,h)`，運算量 $`O(N\log N)`$ 而非 $`O(LP)`$（HW4 的 overlap-add）。
 
 **例**：兩個 3 點移動平均串接。$`h_1=h_2=\tfrac13[1,1,1]`$，$`H_1(e^{j\omega})=H_2(e^{j\omega})=\tfrac13\dfrac{\sin(3\omega/2)}{\sin(\omega/2)}e^{-j\omega}`$（第 1 節矩形窗，$`M=2`$）。
 時域：$`h_1*h_2=\tfrac19[1,2,3,2,1]`$（三角窗）。

@@ -19,6 +19,7 @@
 | 5 | ↳ [day05_proofs_transform_pairs.md](day05_proofs_transform_pairs.md) | 附錄：速查表中每一組轉換對與性質的證明（幾何級數、尤拉、正交性三招打天下） | 2026 新編 |
 
 - [demos/](demos/)：課堂示範程式（Python），講義中的圖由它們產生，同學可自行修改參數重跑。
+- [demos/audio_effects/](demos/audio_effects/)：課堂示範的音樂音響效果器（C）：EQ、echo、reverb、flanger、chorus、distortion、變速、變調、頻譜圖；不計分。
 - [figures/](figures/)：示範程式產生的講義圖。
 
 說明：

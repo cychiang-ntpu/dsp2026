@@ -19,10 +19,10 @@
  *   峰值 1/(1-|g|)、谷值 1/(1+|g|)，像梳子，所以叫 comb filter。
  *
  * 輸出長度：輸入結束後回音還會持續。衰減到 -60 dB 需要 m = ln(0.001)/ln|g| 次回音，
- * 請把輸出延長到尾巴衰減完（並訂一個上限），不要直接截斷。
+ * 這裡把輸出延長 m·D 點（上限 10 秒），不直接截斷。
  *
- * 邊界情況：|g| ≥ 1（不穩定，應拒絕）、delay_s ≤ 0、D 大於輸入長度、
- * 峰值增益 1/(1-|g|) 造成削波（可考慮輸出正規化，並在 docs/interface.md 說明）。
+ * 注意：|g| ≥ 1 不穩定，直接拒絕；峰值增益 1/(1-|g|) 可能造成削波，
+ * 輸入很大聲時先接一個 gain 把音量降下來。
  *
  * 參考文獻：
  *   [2] Oppenheim & Schafer, Discrete-Time Signal Processing, 3rd ed.,
@@ -32,6 +32,7 @@
  *       https://ccrma.stanford.edu/~jos/pasp/ （Feedforward / Feedback Comb Filters）。
  */
 #include <stdio.h>
+#include <math.h>
 #include "fx.h"
 #include "dsp_util.h"
 
@@ -46,8 +47,28 @@ int fx_echo(const audio_t *in, audio_t *out, int argc, char **argv)
         return FX_EARG;
     }
 
-    /* TODO: 算出 D 與輸出長度（含尾巴），配置 out，實作 y[n] = x[n] + g y[n-D]。
-     *       不得存取陣列範圍外的元素（n < D 時 y[n-D] = 0，initial rest）。 */
-    (void)in; (void)out;
-    return FX_ENOTIMPL;
+    size_t D = (size_t)floor(delay_s * in->fs + 0.5);
+    if (D < 1) D = 1;
+
+    /* 尾巴：回音衰減到 -60 dB 需要 m = ln(0.001)/ln|g| 次，上限 10 秒 */
+    size_t tail = 0;
+    if (g != 0.0) {
+        double m = ceil(log(0.001) / log(fabs(g)));
+        double t = m * (double)D;
+        double tmax = 10.0 * in->fs;
+        tail = (size_t)(t < tmax ? t : tmax);
+    }
+    size_t N = in->frames + tail;
+    if (audio_alloc(out, in->fs, in->ch, N) != FX_OK) return FX_ENOMEM;
+
+    /* y[n] = x[n] + g y[n-D]；n < D 時 y[n-D] = 0（initial rest），輸入結束後 x[n] = 0 */
+    int ch = in->ch;
+    for (int c = 0; c < ch; c++) {
+        for (size_t n = 0; n < N; n++) {
+            double x  = (n < in->frames) ? in->data[n * ch + c] : 0.0;
+            double yd = (n >= D) ? out->data[(n - D) * ch + c] : 0.0;
+            out->data[n * ch + c] = x + g * yd;
+        }
+    }
+    return FX_OK;
 }

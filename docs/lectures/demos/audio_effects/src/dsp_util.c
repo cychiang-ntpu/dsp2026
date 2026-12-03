@@ -1,8 +1,7 @@
 /* dsp_util.c — 共用 DSP 元件。
  *
- * 本檔所有函式的本體都留空（標示 TODO），由各組依註解中的數學式完成。
- * 完成一個函式後，把該函式的 TODO 與暫時的 return 值換成你的實作。
- * 規定：不得呼叫外部 DSP 函式庫（FFTW、KissFFT、libsamplerate…）。
+ * 每一組函式前面的註解是數學式與參考文獻，函式本體是對應的實作。
+ * 全部自己寫，沒有用外部 DSP 函式庫（FFTW、KissFFT、libsamplerate…）。
  */
 #include <stdlib.h>
 #include <math.h>
@@ -51,8 +50,8 @@
  *            a1 =   2[(A-1) - (A+1)cos w0]
  *            a2 =      (A+1) - (A-1)cos w0 - 2√A α
  *
- * 架構文件須交代：極點位置與穩定條件（a1、a2 的 stability triangle）、
- * 你選用的結構（direct form I / II / transposed II）與理由。
+ * 想一想：極點在哪裡？穩定條件是什麼（a1、a2 的 stability triangle）？
+ * 這裡用 transposed direct form II；換成 direct form I 需要幾個狀態變數？
  *
  * 參考文獻：
  *   [1] R. Bristow-Johnson, "Cookbook formulae for audio EQ biquad filter coefficients."
@@ -64,29 +63,71 @@
 
 int biquad_design(biquad_t *bq, biquad_type_t type, double fs, double f0, double Q, double gain_db)
 {
-    /* TODO: 依上面的公式計算 b0, b1, b2, a1, a2（記得除以 a0），並清除狀態。
-     *       檢查 0 < f0 < fs/2、Q > 0，不合法時回傳 FX_EARG。 */
-    (void)bq; (void)type; (void)fs; (void)f0; (void)Q; (void)gain_db;
-    return FX_ENOTIMPL;
+    if (f0 <= 0.0 || f0 >= fs / 2.0 || Q <= 0.0) return FX_EARG;
+
+    double w0 = 2.0 * M_PI * f0 / fs;
+    double c  = cos(w0);
+    double al = sin(w0) / (2.0 * Q);
+    double A  = pow(10.0, gain_db / 40.0);
+    double sq = 2.0 * sqrt(A) * al;
+    double b0, b1, b2, a0, a1, a2;
+
+    switch (type) {
+    case BQ_LOWPASS:
+        b0 = (1 - c) / 2;  b1 = 1 - c;     b2 = (1 - c) / 2;
+        a0 = 1 + al;       a1 = -2 * c;    a2 = 1 - al;
+        break;
+    case BQ_HIGHPASS:
+        b0 = (1 + c) / 2;  b1 = -(1 + c);  b2 = (1 + c) / 2;
+        a0 = 1 + al;       a1 = -2 * c;    a2 = 1 - al;
+        break;
+    case BQ_BANDPASS:
+        b0 = al;           b1 = 0;         b2 = -al;
+        a0 = 1 + al;       a1 = -2 * c;    a2 = 1 - al;
+        break;
+    case BQ_LOWSHELF:
+        b0 =      A * ((A + 1) - (A - 1) * c + sq);
+        b1 =  2 * A * ((A - 1) - (A + 1) * c);
+        b2 =      A * ((A + 1) - (A - 1) * c - sq);
+        a0 =           (A + 1) + (A - 1) * c + sq;
+        a1 = -2 *     ((A - 1) + (A + 1) * c);
+        a2 =           (A + 1) + (A - 1) * c - sq;
+        break;
+    case BQ_HIGHSHELF:
+        b0 =      A * ((A + 1) + (A - 1) * c + sq);
+        b1 = -2 * A * ((A - 1) + (A + 1) * c);
+        b2 =      A * ((A + 1) + (A - 1) * c - sq);
+        a0 =           (A + 1) - (A - 1) * c + sq;
+        a1 =  2 *     ((A - 1) - (A + 1) * c);
+        a2 =           (A + 1) - (A - 1) * c - sq;
+        break;
+    default:
+        return FX_EARG;
+    }
+
+    /* 除以 a0，使分母首項為 1 */
+    bq->b0 = b0 / a0;  bq->b1 = b1 / a0;  bq->b2 = b2 / a0;
+    bq->a1 = a1 / a0;  bq->a2 = a2 / a0;
+    biquad_reset(bq);
+    return FX_OK;
 }
 
 void biquad_reset(biquad_t *bq)
 {
-    /* TODO: 狀態變數歸零（initial rest）。 */
-    (void)bq;
+    bq->z1 = bq->z2 = 0.0;   /* initial rest */
 }
 
 double biquad_tick(biquad_t *bq, double x)
 {
-    /* TODO: 實作差分方程，更新狀態並回傳 y[n]。
-     *
-     * Transposed direct form II（只需兩個狀態變數）：
+    /* Transposed direct form II（只需兩個狀態變數）：
      *   y[n]  = b0 x[n] + z1[n-1]
      *   z1[n] = b1 x[n] - a1 y[n] + z2[n-1]
      *   z2[n] = b2 x[n] - a2 y[n]
      */
-    (void)bq; (void)x;
-    return 0.0;
+    double y = bq->b0 * x + bq->z1;
+    bq->z1 = bq->b1 * x - bq->a1 * y + bq->z2;
+    bq->z2 = bq->b2 * x - bq->a2 * y;
+    return y;
 }
 
 /* ====================================================================
@@ -103,7 +144,7 @@ double biquad_tick(biquad_t *bq, double x)
  *   線性內插    x(n - D) ≈ (1 - f) x[n - i] + f x[n - i - 1]
  *
  * 線性內插等於一個兩點 FIR，H(e^jω) = (1-f) + f e^-jω，高頻會衰減（f = 0.5 時 ω = π 為零點）。
- * 進階可改用 Lagrange 三次內插或一階 all-pass 內插，並在架構文件比較頻率響應。
+ * 進階可改用 Lagrange 三次內插或一階 all-pass 內插，可以比較三者的頻率響應。
  *
  * 參考文獻：
  *   [4] T. I. Laakso, V. Välimäki, M. Karjalainen, and U. K. Laine,
@@ -115,35 +156,39 @@ double biquad_tick(biquad_t *bq, double x)
 
 int delay_init(delayline_t *d, size_t max_delay)
 {
-    /* TODO: 配置 max_delay + 2 個取樣值（多一格給內插用）並清為 0。 */
-    (void)d; (void)max_delay;
-    return FX_ENOTIMPL;
+    d->len = max_delay + 2;                  /* 多一格給內插用 */
+    d->w   = 0;
+    d->buf = calloc(d->len, sizeof(double)); /* 清為 0：initial rest */
+    return d->buf ? FX_OK : FX_ENOMEM;
 }
 
 void delay_free(delayline_t *d)
 {
-    /* TODO: 釋放緩衝區。 */
-    (void)d;
+    free(d->buf);
+    d->buf = NULL;
 }
 
 void delay_write(delayline_t *d, double x)
 {
-    /* TODO */
-    (void)d; (void)x;
+    d->buf[d->w] = x;
+    d->w = (d->w + 1) % d->len;
 }
 
+/* 剛寫入的那一點是 D = 0。先加 len 再取餘數，避免 size_t 相減變成很大的數。 */
 double delay_read(const delayline_t *d, size_t D)
 {
-    /* TODO */
-    (void)d; (void)D;
-    return 0.0;
+    if (D > d->len - 1) D = d->len - 1;
+    return d->buf[(d->w + d->len - 1 - D) % d->len];
 }
 
+/* 線性內插：x(n - D) ≈ (1 - f) x[n - i] + f x[n - i - 1]，D = i + f */
 double delay_read_frac(const delayline_t *d, double D)
 {
-    /* TODO: 非整數延遲（線性內插或更高階）。 */
-    (void)d; (void)D;
-    return 0.0;
+    if (D < 0.0) D = 0.0;
+    if (D > (double)(d->len - 2)) D = (double)(d->len - 2);
+    size_t i = (size_t)D;
+    double f = D - (double)i;
+    return (1.0 - f) * delay_read(d, i) + f * delay_read(d, i + 1);
 }
 
 /* ====================================================================
@@ -178,23 +223,47 @@ double delay_read_frac(const delayline_t *d, double D)
 
 int window_fill(double *w, int N, window_type_t type)
 {
-    /* TODO */
-    (void)w; (void)N; (void)type;
-    return FX_ENOTIMPL;
+    if (N < 1) return FX_EARG;
+    double M = (N > 1) ? (double)(N - 1) : 1.0;
+    for (int n = 0; n < N; n++) {
+        double t = 2.0 * M_PI * n / M;
+        switch (type) {
+        case WIN_RECT:     w[n] = 1.0;                                        break;
+        case WIN_HANN:     w[n] = 0.5  - 0.5  * cos(t);                       break;
+        case WIN_HAMMING:  w[n] = 0.54 - 0.46 * cos(t);                       break;
+        case WIN_BLACKMAN: w[n] = 0.42 - 0.5  * cos(t) + 0.08 * cos(2.0 * t); break;
+        default: return FX_EARG;
+        }
+    }
+    return FX_OK;
 }
 
 int fir_design_lowpass(double *h, int P, double wc, window_type_t type)
 {
-    /* TODO */
-    (void)h; (void)P; (void)wc; (void)type;
-    return FX_ENOTIMPL;
+    if (P < 1 || wc <= 0.0 || wc > M_PI) return FX_EARG;
+    int rc = window_fill(h, P, type);          /* 先把視窗放進 h，再乘上理想低通 */
+    if (rc != FX_OK) return rc;
+
+    double mid = (P - 1) / 2.0;                /* 延遲 (P-1)/2，線性相位 */
+    for (int n = 0; n < P; n++) {
+        double t = n - mid;
+        double ideal = (fabs(t) < 1e-12) ? wc / M_PI : sin(wc * t) / (M_PI * t);
+        h[n] *= ideal;
+    }
+    return FX_OK;
 }
 
 int fir_filter(const double *h, int P, const double *x, double *y, size_t N, int stride)
 {
-    /* TODO */
-    (void)h; (void)P; (void)x; (void)y; (void)N; (void)stride;
-    return FX_ENOTIMPL;
+    /* y[n] = Σ_{k=0}^{P-1} h[k] x[n-k]，n < k 的項視為 0（initial rest） */
+    for (size_t n = 0; n < N; n++) {
+        double acc = 0.0;
+        size_t kmax = (n < (size_t)(P - 1)) ? n : (size_t)(P - 1);
+        for (size_t k = 0; k <= kmax; k++)
+            acc += h[k] * x[(n - k) * (size_t)stride];
+        y[n * (size_t)stride] = acc;
+    }
+    return FX_OK;
 }
 
 /* ====================================================================
@@ -224,7 +293,42 @@ int fir_filter(const double *h, int P, const double *x, double *y, size_t N, int
 
 int fft(double *re, double *im, int N, int inverse)
 {
-    /* TODO: 檢查 N 為 2 的冪次；bit-reversal；butterfly；inverse 時除以 N。 */
-    (void)re; (void)im; (void)N; (void)inverse;
-    return FX_ENOTIMPL;
+    if (N < 1 || (N & (N - 1)) != 0) return FX_EARG;   /* N 必須是 2 的冪次 */
+
+    /* 1. bit-reversal 重排：把索引的二進位表示前後顛倒 */
+    for (int i = 1, j = 0; i < N; i++) {
+        int bit = N >> 1;
+        for (; j & bit; bit >>= 1) j ^= bit;
+        j ^= bit;
+        if (i < j) {
+            double t;
+            t = re[i]; re[i] = re[j]; re[j] = t;
+            t = im[i]; im[i] = im[j]; im[j] = t;
+        }
+    }
+
+    /* 2. log2(N) 級 butterfly：len 是這一級每個小 DFT 的長度 */
+    double sign = inverse ? 1.0 : -1.0;
+    for (int len = 2; len <= N; len <<= 1) {
+        double ang = sign * 2.0 * M_PI / len;          /* W_len = e^{∓j2π/len} */
+        double wr = cos(ang), wi = sin(ang);
+        for (int i = 0; i < N; i += len) {
+            double ur = 1.0, ui = 0.0;                  /* W_len^k，k 從 0 開始 */
+            for (int k = 0; k < len / 2; k++) {
+                int a = i + k, b = i + k + len / 2;
+                double tr = re[b] * ur - im[b] * ui;    /* W^k · H[k] */
+                double ti = re[b] * ui + im[b] * ur;
+                re[b] = re[a] - tr;  im[b] = im[a] - ti;   /* X[k + len/2] = G[k] - W^k H[k] */
+                re[a] = re[a] + tr;  im[a] = im[a] + ti;   /* X[k]         = G[k] + W^k H[k] */
+                double nr = ur * wr - ui * wi;
+                ui = ur * wi + ui * wr;
+                ur = nr;
+            }
+        }
+    }
+
+    /* 3. IFFT 要除以 N */
+    if (inverse)
+        for (int i = 0; i < N; i++) { re[i] /= N; im[i] /= N; }
+    return FX_OK;
 }

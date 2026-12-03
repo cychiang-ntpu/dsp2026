@@ -1,9 +1,8 @@
 /* fx_table.c — 效果器登記表。
  * 新增效果器：(1) 在 src/ 新增 fx_xxx.c，(2) 在 include/fx.h 宣告，(3) 在下表加一列，
  * (4) 在 docs/interface.md 寫參數格式，(5) 在 tests/test_fx.c 加測試。
- * 沒有實作的效果器請把那一列刪掉，讓 fx --list 只列出可用的效果器。
- * 效果器名稱與既有參數的順序、單位是固定介面（見 docs/interface.md），不可更改；
- * 只能在既有參數之後新增有預設值的選用參數。 */
+ * 圖形介面會直接呼叫 fx 並讀 --list 的輸出，所以效果器名稱與既有參數的順序、單位不要改；
+ * 要擴充時，在既有參數之後新增有預設值的選用參數。 */
 #include "fx.h"
 
 const fx_entry_t fx_table[] = {

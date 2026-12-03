@@ -1,7 +1,6 @@
 /* dsp_util.h — 各效果器共用的 DSP 元件。
  *
- * 這裡只有宣告與資料結構；實作在 src/dsp_util.c，**全部留空，由各組完成**。
- * 介面只是建議，可以自行增減或修改，但請同步更新架構文件。
+ * 這裡只有宣告與資料結構；實作在 src/dsp_util.c，數學式與參考文獻也寫在那裡。
  */
 #ifndef DSP_UTIL_H
 #define DSP_UTIL_H

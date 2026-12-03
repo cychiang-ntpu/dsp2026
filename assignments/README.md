@@ -11,11 +11,8 @@
 於 LMS 登錄 repo URL＋完整 commit SHA（不接受可移動的 tag 或 ZIP）。
 四份作業共用同一個個人 repo，每份作業一個資料夾（`hw1/`…`hw4/`），內含 README.md 報告、原始碼與 `figure/`。
 
-## Team Project（20%）
-
-| 專案 | 內容 | 開題 | 繳交 | 評測 |
-|---|---|---|---|---|
-| [team_project_audio_effects](team_project_audio_effects/) | 音樂音響效果器：C 實作可串接的 EQ／echo／reverb／flanger／distortion／pitch-shift 等 | 11/12 | 12/15 18:00 | 12/17 |
+四份作業各佔學期成績 15%（合計 60%）。原訂的 Team Project（音樂音響效果器）已取消，改為教師的課堂示範，
+程式見 [docs/lectures/demos/audio_effects/](../docs/lectures/demos/audio_effects/)，不計分。
 
 ## 與歷年題目的對應
 

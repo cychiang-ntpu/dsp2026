@@ -16,7 +16,7 @@
 #define FX_OK        0
 #define FX_EARG      1   /* 參數錯誤 */
 #define FX_ENOMEM    2   /* 記憶體不足 */
-#define FX_ENOTIMPL  3   /* 尚未實作（程式殼的預設回傳值） */
+#define FX_ENOTIMPL  3   /* 尚未實作（自己新增效果器時，寫好之前先回傳這個） */
 #define FX_EIO       4   /* 檔案讀寫錯誤 */
 
 /* 音訊緩衝區：取樣值為 double，正規化到 [-1, 1)，多聲道交錯（interleaved）存放。

@@ -18,9 +18,9 @@
  *
  *     FIR 的過渡帶寬度約與 1/P 成正比（Hamming：Δω ≈ 8π/P），截止頻率很低時需要很長的濾波器。
  *
- * 架構文件須附：差分方程、極零點圖、|H(e^jω)| 與 ∠H(e^jω)（由你的係數算出，不是理想曲線）。
+ * 想一想：由係數畫出極零點圖，再對照 |H(e^jω)| 的形狀。這裡實作的是 (a)。
  *
- * 邊界情況：f0 ≥ fs/2、Q ≤ 0、極大的 shelving 增益（輸出削波）。
+ * 注意：f0 ≥ fs/2 或 Q ≤ 0 會被拒絕；shelving 增益很大時輸出可能削波。
  *
  * 參考文獻：
  *   [1] R. Bristow-Johnson, "Cookbook formulae for audio EQ biquad filter coefficients,"
@@ -54,8 +54,17 @@ int fx_eq(const audio_t *in, audio_t *out, int argc, char **argv)
         return FX_EARG;
     }
 
-    /* TODO: 配置 out（與輸入同長），每個聲道各用一組獨立的濾波器狀態，逐點濾波。
-     *       左右聲道不可共用狀態變數。 */
-    (void)out; (void)type;
-    return FX_ENOTIMPL;
+    if (audio_alloc(out, in->fs, in->ch, in->frames) != FX_OK) return FX_ENOMEM;
+
+    /* 每個聲道各用一組獨立的濾波器狀態（左右聲道不可共用 z1、z2） */
+    for (int c = 0; c < in->ch; c++) {
+        biquad_t bq;
+        if (biquad_design(&bq, type, in->fs, f0, Q, gain_db) != FX_OK) {
+            audio_free(out);
+            return FX_EARG;
+        }
+        for (size_t n = 0; n < in->frames; n++)
+            out->data[n * in->ch + c] = biquad_tick(&bq, in->data[n * in->ch + c]);
+    }
+    return FX_OK;
 }

@@ -8,10 +8,11 @@
 
 | 項目 | 比例 | 說明 |
 |---|---|---|
-| 個人作業 HW1–HW4 | 40% | 每份 10%；GitHub repo 繳交，LMS 登錄 repo URL＋完整 commit SHA |
-| 紙筆期中考 | 20% | 10/29（第 8 週，學士班期中考週）全堂，170 分鐘閉卷（closed book），可攜帶 A4 雙面小抄一張；範圍：卷積與脈衝響應、取樣後的離散頻率、DTFT／頻率響應（振幅與相位）、z 轉換與 pole-zero plot、由 H(z) 求脈衝響應、FIR 與 IIR、block diagram；不考暫態／穩態與 group delay |
-| 個人期末上機考 | 20% | 12/24（第 16 週）三節課內；140 分鐘作答；範圍為 HW1–HW4 與 Team Project 全部內容：現場修改／擴充自己的作業與效果器程式 |
-| Team Project：音樂音響效果器 | 20% | 2–3 人一組；團隊 40 分＋個人 60 分；12/15 繳交、12/17 評測。規格見 [team_project_audio_effects/](../assignments/team_project_audio_effects/) |
+| 個人作業 HW1–HW4 | 60% | 每份 15%；GitHub repo 繳交，LMS 登錄 repo URL＋完整 commit SHA |
+| 紙筆期中考 | 20% | 10/29（第 8 週，學士班期中考週）全堂，170 分鐘閉卷（closed book），可攜帶 A4 雙面小抄一張；考卷與解答見 [exams/](exams/)；範圍：卷積與脈衝響應、取樣後的離散頻率、DTFT／頻率響應（振幅與相位）、z 轉換與 pole-zero plot、由 H(z) 求脈衝響應、FIR 與 IIR、block diagram；不考暫態／穩態與 group delay |
+| 個人期末上機考 | 20% | 12/24（第 16 週）三節課內；140 分鐘作答；範圍為 HW1–HW4 全部內容：現場修改／擴充自己的作業程式 |
+
+原訂的 Team Project（音樂音響效果器，20%）於 12/3 公告取消，改為教師的課堂示範（[程式](lectures/demos/audio_effects/)，不計分），該 20% 併入 HW1–HW4（每份由 10% 調為 15%）。
 
 課綱之評量方式登錄為平時作業 100%；期中考與期末上機考皆歸入平時成績項下，**實際計分以本表為準**。
 
@@ -24,16 +25,16 @@
 | 3 | 9/24 | Z-transform I（Ch. 3） | RC 電路離散化；補充：[語音信號的表示](lectures/day03_speech_signal_representation.md) | **HW1 公布** |
 | 4 | 10/1 | Z-transform II（Ch. 3） | [頻率響應](lectures/day04_frequency_response_transient.md)：complex exponential 輸入 LTI、DTFT、z 轉換與 ROC 入門（Ch. 2.6–2.9, 3.1；講義中暫態與穩態一節改於第 9 週講授） | |
 | 5 | 10/8 | Sampling of Continuous-Time Signals I（Ch. 4） | 取樣定理、混疊、重建 | |
-| 6 | 10/15 | Sampling of Continuous-Time Signals II（Ch. 4） | 多速率：↑L、↓M、非整數倍轉換（Ch. 4.6–4.7） | Team Project 分組登記 |
+| 6 | 10/15 | Sampling of Continuous-Time Signals II（Ch. 4） | 多速率：↑L、↓M、非整數倍轉換（Ch. 4.6–4.7） | |
 | 7 | 10/22 | Transform Analysis of LTI Systems I（Ch. 5） | 頻率響應、極零點、群延遲、相位 unwrap | **HW2 公布** |
 | 8 | 10/29 | Midterm | **紙筆期中考**（全堂，170 分鐘）；當日不上課 | **HW1 截止 11/2（一）18:00** |
 | 9 | 11/5 | Transform Analysis of LTI Systems II（Ch. 5） | 期中考檢討；group delay；FIR 濾波的暫態與穩態；linear/minimum phase；minimum phase 建構（HW2 Part B 第 6 題） | |
-| 10 | 11/12 | Structure for Discrete-Time System I（Ch. 6） | 直接型、多相結構、biquad；效果器架構簡介 | Team Project 開題 |
+| 10 | 11/12 | Structure for Discrete-Time System I（Ch. 6） | 直接型、多相結構、biquad；效果器架構簡介 | |
 | 11 | 11/19 | Structure for Discrete-Time System II（Ch. 6） | 運算量分析 | **HW3 公布** |
 | 12 | 11/26 | Filter Design Techniques I（Ch. 7） | FIR 視窗法：Hamming / Hanning / Kaiser（Ch. 7.5） | **HW4 公布**；**HW2 截止 11/30（一）23:59**（原訂 11/12，延期） |
-| 13 | 12/3 | Filter Design Techniques II（Ch. 7） | 視窗法設計範例；HW3 實作細節 | Team Project 進度檢查 |
+| 13 | 12/3 | Filter Design Techniques II（Ch. 7） | 視窗法設計範例；HW3 實作細節 | |
 | 14 | 12/10 | Discrete Fourier Transform I（Ch. 8） | DFT、圓周卷積、視窗效應 | **HW3 截止 12/10 18:00** |
-| 15 | 12/17 | Discrete Fourier Transform II（Ch. 8）；Computation of the DFT（Ch. 9，併講） | FFT 演算法；Team Project 評測（報告＋展示＋口試）；上機模擬與補強；AOL 問卷（不計分） | **HW4 截止 12/17 18:00**；Team 繳交 12/15 18:00 |
+| 15 | 12/17 | Discrete Fourier Transform II（Ch. 8）；Computation of the DFT（Ch. 9，併講） | FFT 演算法；課堂示範：[音樂音響效果器](lectures/demos/audio_effects/)；上機模擬與補強；AOL 問卷（不計分） | **HW4 截止 12/17 18:00** |
 | 16 | 12/24 | 期末上機考（課綱 Ch. 9 已於第 15 週併講） | **個人期末上機考**（全堂，140 分鐘） | |
 
 ## 本課程行事曆（依 115-1 校曆）
@@ -67,19 +68,16 @@
 |---|---|
 | 9/10 | 第 1 週：建置個人 GitHub repo，邀請 cychiang@mail.ntpu.edu.tw |
 | 9/24 | HW1 公布 |
-| 10/15 | Team Project 分組登記 |
 | 10/22 | HW2 公布 |
 | 10/29 | 紙筆期中考（全堂，170 分鐘） |
 | 11/2 18:00 | HW1 截止 |
-| 11/12 | Team Project 開題（一頁企劃） |
 | 11/19 | HW3 公布（同日發布 input.wav 測試音檔） |
 | 11/26 | HW4 公布 |
 | 11/30（一）23:59 | HW2 截止（原訂 11/12 18:00，延期） |
-| 12/3 | Team Project 進度檢查 |
+| 12/3 | 公告：Team Project 取消，改為課堂示範；HW1–HW4 每份調為 15% |
 | 12/10 18:00 | HW3 截止 |
-| 12/15 18:00 | Team Project 繳交截止（repo URL＋SHA） |
 | 12/17（四）18:00 | HW4 截止（當天課後） |
-| 12/17 | Team Project 評測；上機模擬與補強；AOL 問卷（課堂填寫，不計分） |
+| 12/17 | 課堂示範：音樂音響效果器；上機模擬與補強；AOL 問卷（課堂填寫，不計分） |
 | 12/24 | 個人期末上機考（全堂，140 分鐘） |
 
 ## 作業一覽（規格見 [assignments/](../assignments/)）
@@ -91,27 +89,21 @@
 | [HW3](../assignments/hw3_sampling_rate_lccde/) 取樣率轉換（LCCDE） | C | 44.1 kHz → 8 kHz（L=80, M=441），視窗法 FIR P=1025，直接卷積 | 11/19 | 12/10 18:00 |
 | [HW4](../assignments/hw4_sampling_rate_fft/) 取樣率轉換（FFT） | C | 同 HW3 規格；overlap-add P=441、Q=1025、N=2048；自行實作 FFT | 11/26 | 12/17 18:00 |
 
-## 作業評分（每份 10 分）
+## 作業評分（每份以 10 分計，各佔學期成績 15%）
 
 - repo 可存取、本人 commit 紀錄完整，登錄的 SHA 可建置：1 分
 - 程式可編譯執行、輸出符合規格（WAV 可播放）：4 分
 - 報告（README，HW2 為 notebook 內 Markdown）：推導/原理說明、圖表、結果分析：4 分
 - 程式碼品質與註解：1 分
-- 遲交以日曆日計，每日扣 10%，最多 3 日；僅適用 HW1–HW4，Team Project 不收遲交。繳交登錄 repo URL＋完整 commit SHA，不接受可移動的 tag 或 ZIP。
-
-## Team Project 評分（100 分）
-
-共同 40：效果器功能／邊界測試 20＋可重現整合 10＋架構文件 10。
-個人 60：C 貢獻與協作 15＋P/D/V 角色履行 15＋個人口試 30。
-口試未達 15/30 → 上限 59，可於 12/24 上機考結束後當場補驗一次。詳見 [規格](../assignments/team_project_audio_effects/)。
+- 遲交以日曆日計，每日扣 10%，最多 3 日。繳交登錄 repo URL＋完整 commit SHA，不接受可移動的 tag 或 ZIP。
 
 ## 期末上機考
 
-- 12/24 三節課內，140 分鐘；個人作答，可攜帶並使用自己的 HW1–HW4 與 Team Project 程式碼。
-- 範圍就是所有作業與 Team Project：題目以 HW1–HW4 及效果器為基礎，現場要求修改參數、
-  換規格或新增功能（例如改截止頻率、換視窗、改 L/M、把效果器串成新組合），以 C 完成並輸出 WAV。
+- 12/24 三節課內，140 分鐘；個人作答，可攜帶並使用自己的 HW1–HW4 程式碼。
+- 範圍就是 HW1–HW4：題目以四份作業為基礎，現場要求修改參數、
+  換規格或新增功能（例如改截止頻率、換視窗、改 L/M），以 C 完成並輸出 WAV。課堂示範的效果器不在範圍內。
 - 驗收：現場以 wav_info 檢查標頭，以頻譜圖或指定測試訊號比對結果；並就自己的程式口頭說明原理。
-- 沒有自己親手寫過作業與效果器的同學，上機考難以在時限內完成，請平時務必自己實作。
+- 沒有自己親手寫過作業的同學，上機考難以在時限內完成，請平時務必自己實作。
 - 12/17 課堂進行上機模擬與環境檢查。
 
 ## 教科書與參考書（依課綱）
@@ -123,7 +115,7 @@
 ## 與去年（1141）的差異
 
 - 上課日改為週四，學期 9/10–12/24 共 16 週；HW4 截止由 1/8 提前至 12/17。
-- 成績結構改為：作業 40%、紙筆期中考 20%、期末上機考 20%、Team Project（音樂音響效果器）20%。期末改為上機考，HW4 截止因此提前至 12/17。
+- 成績結構改為：作業 60%、紙筆期中考 20%、期末上機考 20%（學期初規劃的 Team Project 20% 於 12/3 取消，併入作業）。期末改為上機考，HW4 截止因此提前至 12/17。
 - HW1 併入相子暖身題；HW2 併入 2024 年「Filtering: Steady and Transient States」（linear/minimum phase），使 HW1–HW4 涵蓋歷年全部六個題目。
 - HW3 去年為 preview version，今年定稿並補上 L、M、ω_c 推導。
 - HW3/HW4 繳交方式與 HW1/HW2 統一為 GitHub repo。

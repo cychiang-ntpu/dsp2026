@@ -25,7 +25,7 @@
  * CSV 格式（固定，見 docs/interface.md）：
  *   每列一個 frame，共 N/2 + 1 欄；多聲道先混成單聲道 (L + R)/2。
  *
- * 邊界情況：N 不是 2 的冪次、hop ≤ 0、輸入長度小於 N、無法開檔。
+ * 實作細節：Hann 視窗；輸入比 N 短時補零輸出一個 frame。
  *
  * 參考文獻：
  *   [2] Oppenheim & Schafer, Discrete-Time Signal Processing, 3rd ed.,
@@ -36,6 +36,8 @@
  *        and synthesis," Proc. IEEE, vol. 65, no. 11, pp. 1558–1564, 1977.
  */
 #include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
 #include "fx.h"
 #include "dsp_util.h"
 
@@ -52,7 +54,40 @@ int fx_spectrogram(const audio_t *in, audio_t *out, int argc, char **argv)
         return FX_EARG;
     }
 
-    /* TODO: 逐 frame 加窗、FFT、算 dB、寫入 csv_path；最後 audio_copy(in, out)。 */
-    (void)in; (void)out; (void)csv_path;
-    return FX_ENOTIMPL;
+    double *w  = malloc((size_t)N * sizeof(double));
+    double *re = malloc((size_t)N * sizeof(double));
+    double *im = malloc((size_t)N * sizeof(double));
+    FILE   *fp = fopen(csv_path, "w");
+    if (!w || !re || !im || !fp || window_fill(w, N, WIN_HANN) != FX_OK) {
+        if (!fp) perror(csv_path);
+        if (fp) fclose(fp);
+        free(w); free(re); free(im);
+        return fp ? FX_ENOMEM : FX_EIO;
+    }
+
+    /* frame 數：輸入比 N 短時仍輸出一個 frame（不足的部分補零） */
+    size_t nframes = (in->frames >= (size_t)N) ? 1 + (in->frames - (size_t)N) / (size_t)hop : 1;
+
+    for (size_t m = 0; m < nframes; m++) {
+        /* 取出第 m 個 frame：多聲道先平均成單聲道，再乘上視窗 */
+        for (int n = 0; n < N; n++) {
+            size_t idx = m * (size_t)hop + (size_t)n;
+            double s = 0.0;
+            if (idx < in->frames)
+                for (int c = 0; c < in->ch; c++) s += in->data[idx * in->ch + c];
+            re[n] = w[n] * s / in->ch;
+            im[n] = 0.0;
+        }
+        fft(re, im, N, 0);
+
+        /* 實數訊號的頻譜共軛對稱，只需輸出 k = 0..N/2 */
+        for (int k = 0; k <= N / 2; k++) {
+            double mag = sqrt(re[k] * re[k] + im[k] * im[k]);
+            fprintf(fp, "%.2f%c", 20.0 * log10(mag + 1e-12), k == N / 2 ? '\n' : ',');
+        }
+    }
+
+    fclose(fp);
+    free(w); free(re); free(im);
+    return audio_copy(in, out);   /* 音訊原樣通過 */
 }

@@ -203,6 +203,6 @@ duration    : 1.617 s
 3. 《C 語言錯誤訊息急救手冊》（c_error_guide.md）——編譯失敗時翻開。
 4. 《VSCode 除錯教學》（vscode_debug_tutorial.md）——學會逐行除錯。
 5. 《Git 入門》（git_intro.md）——幫程式設存檔點。
-6. 《Makefile 入門》（makefile_intro.md）——HW2 起多個程式共用 WAV 讀寫、Team Project 要求 `make test`，都會用到。
+6. 《Makefile 入門》（makefile_intro.md）——HW2 起多個程式共用 WAV 讀寫時會用到。
 
 祝學習順利！
